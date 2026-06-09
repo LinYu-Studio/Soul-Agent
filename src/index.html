@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soul Agent</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="mica" aria-hidden="true"></div>
+    <div class="mica-noise" aria-hidden="true"></div>
+
+    <!-- Title Bar -->
+    <div class="title-bar acrylic">
+        <span class="title-text">Soul Agent</span>
+        <div style="margin-left:auto;display:flex;gap:8px;">
+            <button class="window-btn" onclick="minimizeWindow()" title="最小化">
+                <svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="5" width="8" height="2" fill="currentColor"/></svg>
+            </button>
+            <button class="window-btn" onclick="maximizeWindow()" title="最大化">
+                <svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+            <button class="window-btn close-btn" onclick="closeWindow()" title="关闭">
+                <svg width="12" height="12" viewBox="0 0 12 12"><line x1="2" y1="2" x2="10" y2="10" stroke="currentColor" stroke-width="1.5"/><line x1="10" y1="2" x2="2" y2="10" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="main-layout">
+        <!-- Sidebar -->
+        <div class="sidebar sidebar-acrylic">
+            <div class="nav-section">
+                <div class="nav-label">对话</div>
+                <a href="#" class="nav-item active" id="newChatBtn" onclick="createNewChat()">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                    <span>新建对话</span>
+                </a>
+            </div>
+            
+            <div class="nav-section" style="flex:1;overflow-y:auto;">
+                <div class="nav-label">历史对话</div>
+                <div id="chatHistory" class="chat-history">
+                    <!-- 历史对话列表将在这里动态生成 -->
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-label">设置</div>
+                <a href="#" class="nav-item" onclick="toggleSettings()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>设置</span>
+                </a>
+            </div>
+
+            <div class="nav-user">
+                <div class="nav-user-avatar">U</div>
+                <span>用户</span>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content acrylic-layer">
+            <!-- Settings Panel -->
+            <div class="settings-panel" id="settingsPanel">
+                <div class="settings-header">
+                    <h3>设置</h3>
+                    <button class="window-btn settings-close" onclick="toggleSettings()" title="关闭">
+                        <svg width="12" height="12" viewBox="0 0 12 12">
+                            <line x1="2" y1="2" x2="10" y2="10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <line x1="10" y1="2" x2="2" y2="10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="settings-content">
+                    <div class="setting-item">
+                        <label>主题模式</label>
+                        <div class="theme-switch">
+                            <input type="checkbox" id="themeToggle">
+                            <label for="themeToggle" class="theme-slider"></label>
+                            <span id="themeLabel">亮色模式</span>
+                        </div>
+                    </div>
+                    <div class="setting-item" style="margin-top:16px;">
+                        <label>API 地址</label>
+                        <input type="text" id="apiUrl" placeholder="http://localhost:11434" style="width:100%;margin-top:8px;">
+                    </div>
+                    <div class="setting-item" style="margin-top:16px;">
+                        <label>API Key</label>
+                        <input type="password" id="apiKey" placeholder="sk-..." style="width:100%;margin-top:8px;">
+                    </div>
+                    <div class="setting-item" style="margin-top:12px;">
+                        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                            <input type="checkbox" id="autoCompleteUrl" checked>
+                            <span>自动补全兼容 Open AI 端点</span>
+                        </label>
+                        <p style="font-size:11px;color:var(--text-tertiary);margin:4px 0 0 26px;line-height:1.4;">
+                            勾选后自动在 API 地址后追加 <code>/v1/chat/completions</code><br>
+                            取消勾选则使用完整地址原样请求
+                        </p>
+                    </div>
+                    <div class="setting-item" style="margin-top:16px;">
+                        <label>选择模型</label>
+                        <select id="modelSelect" style="width:100%;margin-top:8px;">
+                            <option value="llama3">llama3</option>
+                        </select>
+                        <button class="btn btn-accent" style="width:100%;margin-top:8px;" onclick="refreshModels()">刷新模型列表</button>
+                    </div>
+                    <div class="setting-item" style="margin-top:16px;">
+                        <label>人设</label>
+                        <textarea id="personaInput" placeholder="设置 AI 的人设或行为风格，如：你是一位资深 C++ 工程师..." rows="3" style="width:100%;margin-top:8px;resize:vertical;"></textarea>
+                    </div>
+                    <div class="setting-item" style="margin-top:16px;">
+                        <label>流式输出模式</label>
+                        <select id="streamMode" style="width:100%;margin-top:8px;">
+                            <option value="standard">标准流式输出（前端模拟打字）</option>
+                            <option value="sse">SSE 流式输出（后端推送）</option>
+                            <option value="native">原生流式输出（实时 Direct API）</option>
+                        </select>
+                    </div>
+                    <div class="setting-item" style="margin-top:16px;">
+                        <label>上下文长度</label>
+                        <div class="ctx-slider-wrap">
+                            <input type="range" id="ctxSlider" class="ctx-slider" min="0" max="6" step="1" value="3">
+                            <div class="ctx-slider-labels">
+                                <span>4K</span><span>8K</span><span>16K</span><span>32K</span><span>64K</span><span>128K</span><span>256K</span>
+                            </div>
+                        </div>
+                        <div class="ctx-slider-val" id="ctxSliderVal">32K</div>
+                    </div>
+                    <div class="setting-item" style="margin-top:16px;">
+                        <label>思考输出速度</label>
+                        <div class="ctx-slider-wrap">
+                            <input type="range" id="thinkSpeed" class="ctx-slider" min="0" max="6" step="1" value="2">
+                            <div class="ctx-slider-labels">
+                                <span>5</span><span>10</span><span>15</span><span>25</span><span>50</span><span>100</span><span>∞</span>
+                            </div>
+                        </div>
+                        <div class="ctx-slider-val" id="thinkSpeedVal">15 Token/s</div>
+                    </div>
+                    <div class="setting-item" style="margin-top:16px;">
+                        <label>正文输出速度</label>
+                        <div class="ctx-slider-wrap">
+                            <input type="range" id="contentSpeed" class="ctx-slider" min="0" max="6" step="1" value="3">
+                            <div class="ctx-slider-labels">
+                                <span>5</span><span>10</span><span>15</span><span>25</span><span>50</span><span>100</span><span>∞</span>
+                            </div>
+                        </div>
+                        <div class="ctx-slider-val" id="contentSpeedVal">25 Token/s</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-container" id="chatContainer">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="welcome-message" style="text-align:center;padding:40px 20px;">
+                        <h2 style="font-size:24px;font-weight:600;margin-bottom:12px;">欢迎使用 AI Chat</h2>
+                        <p style="color:var(--text-secondary);font-size:14px;">开始与AI助手对话吧</p>
+                    </div>
+                </div>
+                
+                <div class="ctx-status" id="ctxStatus">
+                    <svg class="ctx-ring" width="12" height="12" viewBox="0 0 12 12">
+                        <circle cx="6" cy="6" r="5" fill="none" stroke="var(--border-subtle)" stroke-width="1.5"/>
+                        <circle class="ctx-ring-fill" id="ctxRingFill" cx="6" cy="6" r="5" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="31.416" stroke-dashoffset="31.416" transform="rotate(-90 6 6)" stroke-linecap="round"/>
+                    </svg>
+                    <span class="ctx-text" id="ctxText">0% - 0.00K/2.00K 已使用</span>
+                    <div class="status-center">
+                        <div class="status-toggle think-tgl" id="thinkToggleBar" title="深度思考">
+                            <img class="tgl-icon" id="thinkBarIcon" src="assets/thinker-icon.png" width="14" height="14">
+                            <span class="tgl-label">深度思考</span>
+                        </div>
+                    </div>
+                    <div class="status-right">
+                        <div class="status-toggle tool-tgl active" id="toolToggleBar" title="工具调用">
+                            <svg class="tgl-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                            <span class="tgl-label">工具调用</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-bar">
+                    <textarea 
+                        id="userInput" 
+                        placeholder="输入消息..." 
+                        rows="1"
+                        onkeydown="handleKeyDown(event)"
+                        style="flex:1;resize:none;overflow:hidden;"></textarea>
+                    <button class="btn btn-accent" id="sendBtn" onclick="sendMessage()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                        发送
+                    </button>
+                    <button class="btn btn-stop" id="stopBtn" onclick="stopProcessing()" style="display:none;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+                        停止
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="tools/system_tools.js"></script>
+    <script src="tools/web_tools.js"></script>
+    <script src="tools/git_tools.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
