@@ -1,0 +1,35 @@
+{
+  "productName": "Soul-Agent",
+  "version": "1.2.2",
+  "identifier": "com.soul.agent",
+  "build": {
+    "beforeDevCommand": "",
+    "beforeBuildCommand": "",
+    "frontendDist": "../src"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Soul-Agent",
+        "width": 1200,
+        "height": 800,
+        "resizable": true,
+        "fullscreen": false,
+        "visible": true,
+        "decorations": false,
+        "transparent": true
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": ["icons/icon.ico"],
+    "windows": {
+      "wix": {
+        "upgradeCode": "E7B3A2D1-4F6C-4A8E-9D2B-1C3F5A7E9D0C"
+      }
+    }
+  }
+}

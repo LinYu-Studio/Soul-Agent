@@ -132,7 +132,7 @@ let settings = {
     model: 'llama3',
     theme: 'light',
     persona: '',
-    streamMode: 'native',
+    streamMode: 'standard',
     contextLength: 3,
     thinkSpeed: 2,
     contentSpeed: 3,
@@ -673,12 +673,12 @@ async function sendMessage() {
             if (settings.streamMode === 'native') {
                 // 原生流式模式：监听 stream-token 事件实时追加到气泡
                 if (window.__TAURI__?.event?.listen) {
-                    window.__TAURI__.event.listen('stream-token', (event) => {
+                    _streamUnlisten = await window.__TAURI__.event.listen('stream-token', (event) => {
                         const bubble = document.querySelector('.chat-msg.assistant.streaming .chat-bubble');
                         if (bubble) {
                             bubble.textContent += event.payload;
                         }
-                    }).then(u => { _streamUnlisten = u; });
+                    });
                 }
 
                 result = await invokeWithRetry('chat_with_tools_stream', {

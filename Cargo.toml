@@ -1,0 +1,24 @@
+[package]
+name = "soul-agent"
+version = "1.2.2"
+description = "Soul-Agent - 智能助手"
+authors = ["Your Name"]
+edition = "2021"
+
+[[bin]]
+name = "soul-agent"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.11", features = ["json", "stream", "blocking"] }
+tokio = { version = "1", features = ["full"] }
+futures-util = "0.3"
+arboard = "3"
+notify-rust = "4"
